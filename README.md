@@ -1,3 +1,5 @@
+![Project Banner](docs/readme-agent/banner.svg)
+
 # UniTalks Load Testing Suite
 
 Load testing for UniTalks using the same structure and scenarios as gingr_2. Uses **WebSocket + JWT** (UniTalks protocol) instead of Socket.IO.
@@ -72,3 +74,99 @@ artillery run scenarios/matchmaking.yml --output reports/last-run.json
 npm run report
 ```
 # omegle
+
+## Setup Guide
+
+### Backend Setup
+
+_From `README.md`:_
+
+
+```bash
+# From artillery-tests/
+npm install
+
+# Start UniTalks server first (from project root)
+# cd .. && cd server && npm run start
+
+# Run validation (recommended first)
+npm run test:validation
+
+# Run paired validation
+npm run test:paired
+
+# Run full load tests
+npm run test:matchmaking
+npm run test:text
+npm run test:mixed
+```
+
+## System Architecture
+
+High-level system design, data flows, API map, and workflow pipelines derived from the repository structure.
+
+### System Architecture
+
+```mermaid
+graph TB
+    subgraph Client["Client Layer"]
+        user["User / Operator"]
+        api_client["API / CLI Client"]
+    end
+
+    subgraph Core["omegle/ — Application Core"]
+    end
+
+    subgraph Data["Data & Artifacts"]
+        datasets["Datasets · JSON · CSV"]
+    end
+
+    subgraph Charts["Metrics & Dashboard Charts"]
+        risk_trajectory["Risk trajectory chart"]
+        attack_stats["Attack detection stats"]
+        eval_metrics["Evaluation metrics"]
+        benchmark_p99["Benchmark p99 chart"]
+    end
+
+    user --> api_client
+    api_client --> Core
+    Core --> risk_trajectory
+    risk_trajectory --> user
+```
+
+### Data Flow & Charts Pipeline
+
+```mermaid
+flowchart LR
+    U["User / Event"] --> IN["Untrusted Input"]
+
+    subgraph Pipeline["Processing Pipeline"]
+        p0["Input"]
+        p1["Processing"]
+        p2["Output"]
+        p0 --> p1
+        p1 --> p2
+    end
+
+    subgraph Metrics["Metrics & Chart Feeds"]
+        risk_trajectory["Risk trajectory chart"]
+        attack_stats["Attack detection stats"]
+        eval_metrics["Evaluation metrics"]
+        benchmark_p99["Benchmark p99 chart"]
+    end
+
+    IN --> p0
+    p2 --> OUT["Authorized Output"]
+    OUT --> U
+    p2 --> risk_trajectory
+    risk_trajectory --> U
+```
+
+### Component & API Map
+
+```mermaid
+graph LR
+    subgraph App["Application Components"]
+        main["main<br/>Main"]
+    end
+```
