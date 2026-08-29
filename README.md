@@ -110,18 +110,18 @@ High-level system design, data flows, API map, and workflow pipelines derived fr
 ```mermaid
 graph TB
     subgraph Client["Client Layer"]
-        user["User / Operator"]
+        user["User"]
         api_client["API / CLI Client"]
     end
 
-    subgraph Core["omegle/ — Application Core"]
+    subgraph Core["docs/ — Application Core"]
     end
 
     subgraph Data["Data & Artifacts"]
         datasets["Datasets · JSON · CSV"]
     end
 
-    subgraph Charts["Metrics & Dashboard Charts"]
+    subgraph Charts["omegle — Metrics & Views"]
         risk_trajectory["Risk trajectory chart"]
         attack_stats["Attack detection stats"]
         eval_metrics["Evaluation metrics"]
@@ -130,7 +130,6 @@ graph TB
 
     user --> api_client
     api_client --> Core
-    Core --> risk_trajectory
     risk_trajectory --> user
 ```
 
@@ -138,7 +137,7 @@ graph TB
 
 ```mermaid
 flowchart LR
-    U["User / Event"] --> IN["Untrusted Input"]
+    U["User / Event"] --> IN["Input Data"]
 
     subgraph Pipeline["Processing Pipeline"]
         p0["Input"]
@@ -148,7 +147,7 @@ flowchart LR
         p1 --> p2
     end
 
-    subgraph Metrics["Metrics & Chart Feeds"]
+    subgraph Metrics["omegle — Views & Metrics"]
         risk_trajectory["Risk trajectory chart"]
         attack_stats["Attack detection stats"]
         eval_metrics["Evaluation metrics"]
@@ -156,7 +155,7 @@ flowchart LR
     end
 
     IN --> p0
-    p2 --> OUT["Authorized Output"]
+    p2 --> OUT["Output"]
     OUT --> U
     p2 --> risk_trajectory
     risk_trajectory --> U
@@ -166,7 +165,7 @@ flowchart LR
 
 ```mermaid
 graph LR
-    subgraph App["Application Components"]
+    subgraph App["omegle Components"]
         main["main<br/>Main"]
     end
 ```
